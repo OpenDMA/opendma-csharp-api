@@ -12,6 +12,12 @@ namespace OpenDMA.Api
     public interface IOdmaSession
     {
 
+        /// <summary>qualified name of the OpenDMA Full-Text Search Expression as defined in Section III.1</summary>
+        public static readonly OdmaQName QUERY_LANG_FULL_TEXT_SEARCH_EXPRESSION = new OdmaQName("opendma", "ftse");
+
+        /// <summary>qualified name of the OpenDMA Object Search Expression as defined in Section III.2</summary>
+        public static readonly OdmaQName QUERY_OBJECT_SEARCH_EXPRESSION = new OdmaQName("opendma", "ose");
+
         /// <summary>
         /// Returns a list of repository <see cref="OdmaId"/>s the account has access to.
         /// </summary>
@@ -27,14 +33,32 @@ namespace OpenDMA.Api
         IOdmaRepository GetRepository(OdmaId repositoryId);
 
         /// <summary>
-        /// Returns the object of the given class identified by the given ID in the given repository.
+        /// Returns the object identified by the given ID in the given repository.
         /// </summary>
         /// <param name="repositoryId">The id of the repository to retrieve the object from.</param>
         /// <param name="objectId">The id of the object to return.</param>
         /// <param name="propertyNames">Array of qualified property names to retrieve from the server or <c>null</c> to retrieve all.</param>
-        /// <returns>The object of the given class identified by the given ID in the given repository.</returns>
+        /// <returns>The object identified by the given ID in the given repository.</returns>
         /// <exception cref="OdmaObjectNotFoundException">If no object with this ID exists or the account has no access.</exception>
         IOdmaObject GetObject(OdmaId repositoryId, OdmaId objectId, OdmaQName[] propertyNames);
+
+        /// <summary>
+        /// Returns the object identified by the given path in the given repository.
+        /// </summary>
+        /// <param name="repositoryId">The id of the repository to retrieve the object from.</param>
+        /// <param name="path">The path to the object to return.</param>
+        /// <param name="propertyNames">Array of qualified property names to retrieve from the server or <c>null</c> to retrieve all.</param>
+        /// <returns>The object identified by the given path in the given repository.</returns>
+        /// <exception cref="OdmaObjectNotFoundException">If no object with this path exists or the account has no access.</exception>
+        IOdmaObject GetObjectByPath(OdmaId repositoryId, string path, OdmaQName[] propertyNames);
+
+        /// <summary>
+        /// Returns the OdmaClass object for the class or aspect identified by the given qualified name.
+        /// </summary>
+        /// <param name="classOrAspectName">The qualified name of the aspect or class to return.</param>
+        /// <returns>The OdmaClass object for the class or aspect identified by the given qualified name.</returns>
+        /// <exception cref="OdmaObjectNotFoundException">If no class or aspect with the given qualified name exists or the current account has no access.</exception>
+        IOdmaClass GetType(OdmaQName classOrAspectName);
 
         /// <summary>
         /// Performs a search operation against a repository and returns the result.
