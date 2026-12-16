@@ -25,12 +25,12 @@ namespace OpenDMA.Api
         IOdmaFolder? Parent { get; set; }
 
         /// <summary>
-        /// The set of Folder objects that contain this folder in their opendma:Parent property.<br/>
+        /// Set of folders considered subfolders of this folder.<br/>
         /// Shortcut for <c>GetProperty(OdmaCommonNames.PROPERTY_SUBFOLDERS).GetReferenceEnumerable()</c> or <c>GetProperty(OdmaCommonNames.PROPERTY_SUBFOLDERS).Value</c>.
         /// 
         /// Property opendma:SubFolders: Reference to Folder (opendma)
         /// [MultiValue] [ReadOnly] [Optional]
-        /// Using this property for a tree walk is safe. A folder is guaranteed to be loop free. It is neither defined if this set of objects is also part of the opendma:Containees property nor if there are corresponding association objects in opendma:Associations for each folder in this set.
+        /// Folders whose opendma:Parent references this folder should appear in this set. It may also contain folders with a different opendma:Parent to represent secondary or alternative parent relationships. The graph formed by all opendma:SubFolders references must be acyclic: no folder may be reachable from itself by following these references. A traversal may encounter the same folder through multiple paths. It is undefined whether these folders also appear in opendma:Containees or have corresponding association objects in opendma:Associations.
         /// </summary>
         IEnumerable<IOdmaFolder> SubFolders { get; }
 

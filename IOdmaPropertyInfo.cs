@@ -29,10 +29,10 @@ namespace OpenDMA.Api
         /// Shortcut for <c>GetProperty(OdmaCommonNames.PROPERTY_NAMESPACE).GetString()</c> or <c>GetProperty(OdmaCommonNames.PROPERTY_NAMESPACE).Value</c>.
         /// 
         /// Property opendma:Namespace: String
-        /// [SingleValue] [Writable] [Optional]
+        /// [SingleValue] [Writable] [Required]
         /// The qualified name is a technical identifier that typically has some restrictions, e.g. for database table names. The DisplayName in contrast is tailored for end users.
         /// </summary>
-        string? Namespace { get; set; }
+        string Namespace { get; set; }
 
         /// <summary>
         /// Text shown to end users to refer to this property.<br/>
@@ -55,7 +55,7 @@ namespace OpenDMA.Api
         int DataType { get; set; }
 
         /// <summary>
-        /// The opendma:Class values of the property described by this object must be an instance of if and only if the data type is "Reference" (8), null otherwise.<br/>
+        /// The opendma:Class values of the property described by this object must be an instance of if and only if the data type is "Reference" (10), null otherwise.<br/>
         /// Shortcut for <c>GetProperty(OdmaCommonNames.PROPERTY_REFERENCECLASS).GetReference()</c> or <c>GetProperty(OdmaCommonNames.PROPERTY_REFERENCECLASS).Value</c>.
         /// 
         /// Property opendma:ReferenceClass: Reference to Class (opendma)

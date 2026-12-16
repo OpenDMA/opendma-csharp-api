@@ -25,6 +25,20 @@ namespace OpenDMA.Api
             INTERFACE_DICT[OdmaCommonNames.CLASS_FOLDER] = typeof(IOdmaFolder);
             INTERFACE_DICT[OdmaCommonNames.CLASS_CONTAINABLE] = typeof(IOdmaContainable);
             INTERFACE_DICT[OdmaCommonNames.CLASS_ASSOCIATION] = typeof(IOdmaAssociation);
+            INTERFACE_DICT[OdmaCommonNames.CLASS_COMPOSITEDOCUMENT] = typeof(IOdmaCompositeDocument);
+            INTERFACE_DICT[OdmaCommonNames.CLASS_COMPONENTLINK] = typeof(IOdmaComponentLink);
+            INTERFACE_DICT[OdmaCommonNames.CLASS_LEGALHOLD] = typeof(IOdmaLegalHold);
+            INTERFACE_DICT[OdmaCommonNames.CLASS_HOLDLINK] = typeof(IOdmaHoldLink);
+            INTERFACE_DICT[OdmaCommonNames.CLASS_HOLDABLE] = typeof(IOdmaHoldable);
+            INTERFACE_DICT[OdmaCommonNames.CLASS_NOTE] = typeof(IOdmaNote);
+            INTERFACE_DICT[OdmaCommonNames.CLASS_COMMENTABLE] = typeof(IOdmaCommentable);
+            INTERFACE_DICT[OdmaCommonNames.CLASS_ANNOTATION] = typeof(IOdmaAnnotation);
+            INTERFACE_DICT[OdmaCommonNames.CLASS_ANNOTATABLE] = typeof(IOdmaAnnotatable);
+            INTERFACE_DICT[OdmaCommonNames.CLASS_RENDITIONABLE] = typeof(IOdmaRenditionable);
+            INTERFACE_DICT[OdmaCommonNames.CLASS_RENDITION] = typeof(IOdmaRendition);
+            INTERFACE_DICT[OdmaCommonNames.CLASS_EFFECTIVEACCESS] = typeof(IOdmaEffectiveAccess);
+            INTERFACE_DICT[OdmaCommonNames.CLASS_TYPEBASEDACCESS] = typeof(IOdmaTypeBasedAccess);
+            INTERFACE_DICT[OdmaCommonNames.CLASS_SEARCHTEMPLATE] = typeof(IOdmaSearchTemplate);
         }
 
         public static IOdmaObject CreateProxy(IOdmaCoreObject coreObject, List<OdmaQName> classNames)

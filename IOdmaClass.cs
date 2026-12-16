@@ -29,10 +29,10 @@ namespace OpenDMA.Api
         /// Shortcut for <c>GetProperty(OdmaCommonNames.PROPERTY_NAMESPACE).GetString()</c> or <c>GetProperty(OdmaCommonNames.PROPERTY_NAMESPACE).Value</c>.
         /// 
         /// Property opendma:Namespace: String
-        /// [SingleValue] [Writable] [Optional]
+        /// [SingleValue] [Writable] [Required]
         /// The qualified name is a technical identifier that typically has some restrictions, e.g. for database table names. The DisplayName in contrast is tailored for end users.
         /// </summary>
-        string? Namespace { get; set; }
+        string Namespace { get; set; }
 
         /// <summary>
         /// Text shown to end users to refer to this class.<br/>
@@ -50,7 +50,7 @@ namespace OpenDMA.Api
         /// 
         /// Property opendma:SuperClass: Reference to Class (opendma)
         /// [SingleValue] [ReadOnly] [Optional]
-        /// OpenDMA guarantees this relationship to be loop-free. You can use it to explore the class hierarchy starting from the class described by this object. All opendma:PropertyInfo objects contained in the opendma:Properties set of the super class are also part of the opendma:Properties set of this class.
+        /// OpenDMA guarantees this relationship to be loop-free. You can use it to explore the class hierarchy starting from the class described by this object. All effective properties of the superclass are inherited, except those replaced by valid reference-property overrides declared by this class or aspect.
         /// </summary>
         IOdmaClass? SuperClass { get; }
 
@@ -60,7 +60,7 @@ namespace OpenDMA.Api
         /// 
         /// Property opendma:IncludedAspects: Reference to Class (opendma)
         /// [MultiValue] [Writable] [Optional]
-        /// If this object describes an Aspect, i.e. the opendma:Aspect property is true, it cannot have any Aspects itself. For classes, this set contains all elements of the opendma:Aspects set of the super class. All opendma:PropertyInfo objects contained in the opendma:Properties set of any of the opendma:Class objects in this set are also part of the opendma:Properties set of this class.
+        /// Set of valid aspect objects whose effective properties contribute to the effective properties of this class. If this object describes an aspect, this set must be empty. Properties contributed by aspects included in a superclass are inherited through that superclass's effective properties; those aspects do not need to be repeated in this set.
         /// </summary>
         IEnumerable<IOdmaClass> IncludedAspects { get; }
 
@@ -70,7 +70,7 @@ namespace OpenDMA.Api
         /// 
         /// Property opendma:DeclaredProperties: Reference to PropertyInfo (opendma)
         /// [MultiValue] [Writable] [Optional]
-        /// Set of opendma:PropertyInfo objects describing properties newly introduced by this level in the class hierarchy. All elements of this set are also contained in the opendma:Properties set. Properties cannot be overwritten, i.e. the qualified nyme of any property described by an opendma:PropertyInfo object in this set cannot be used in the opendma:Properties sets of the super class or any Aspect.
+        /// Set of opendma:PropertyInfo objects describing properties declared directly by this class or aspect, including new properties and overrides of inherited reference properties. All elements of this set are also contained in opendma:Properties. An override must have the same qualified name, Reference data type, and cardinality as the inherited property. Its opendma:ReferenceClass must be the same as, extend, or be extended by the inherited property's opendma:ReferenceClass. DisplayName, Required, ReadOnly, Hidden, System, and Choices may differ. Non-reference properties cannot be overridden. Qualified names must remain unique in the effective properties set.
         /// </summary>
         IEnumerable<IOdmaPropertyInfo> DeclaredProperties { get; }
 
@@ -80,7 +80,7 @@ namespace OpenDMA.Api
         /// 
         /// Property opendma:Properties: Reference to PropertyInfo (opendma)
         /// [MultiValue] [ReadOnly] [Optional]
-        /// Set of opendma:PropertyInfo objects describing all properties of an object of this class. This set combines the opendma:DeclaredProperties set with the opendma:Properties of the super class as well as the opendma:Properties sets of all aspect objects listed in opendma:Aspects. Properties cannot be overwritten, i.e. the qualified nyme of any property described by an opendma:PropertyInfo object in the opendma:DeclaredProperties set cannot be used in the opendma:Properties sets of the super class or any Aspect.
+        /// Derived, read-only set of opendma:PropertyInfo objects describing the effective properties of this class or aspect. It combines opendma:DeclaredProperties, the effective properties of opendma:SuperClass except those replaced by valid overrides in opendma:DeclaredProperties, and the effective properties of all aspects listed in opendma:IncludedAspects. Overrides are permitted only for reference properties with the same qualified name and cardinality, and with an unchanged, narrowed, or widened opendma:ReferenceClass as defined by the extension relationship. Each qualified property name occurs only once in this set.
         /// </summary>
         IEnumerable<IOdmaPropertyInfo> Properties { get; }
 
@@ -144,7 +144,7 @@ namespace OpenDMA.Api
         /// 
         /// Property opendma:SubClasses: Reference to Class (opendma)
         /// [MultiValue] [ReadOnly] [Optional]
-        /// The value of the `opendma:SubClasses` property is exactly the set of valid class objects whose `opendma:SuperClass` property contains a reference to this class info object
+        /// The value of the `opendma:SubClasses` property is exactly the set of valid class objects or valid aspect objects whose `opendma:SuperClass` property contains a reference to this class info object
         /// </summary>
         IEnumerable<IOdmaClass> SubClasses { get; }
 

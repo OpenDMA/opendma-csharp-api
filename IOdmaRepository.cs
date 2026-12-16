@@ -72,6 +72,15 @@ namespace OpenDMA.Api
         /// </summary>
         IOdmaFolder? RootFolder { get; }
 
+        /// <summary>
+        /// Set of all legal holds defined in this repository.<br/>
+        /// Shortcut for <c>GetProperty(OdmaCommonNames.PROPERTY_ALLLEGALHOLDS).GetReferenceEnumerable()</c> or <c>GetProperty(OdmaCommonNames.PROPERTY_ALLLEGALHOLDS).Value</c>.
+        /// 
+        /// Property opendma:AllLegalHolds: Reference to LegalHold (opendma)
+        /// [MultiValue] [ReadOnly] [Optional]
+        /// </summary>
+        IEnumerable<IOdmaLegalHold> AllLegalHolds { get; }
+
     }
 
 }
